@@ -87,6 +87,19 @@ const useTrainServiceUpdates = () => {
     if (name.match(/Krnjač/) && name.match(/ukr/)) return 'Krnjača ukr.'
     if (name.match(/Sebeš/)) return 'Sebeš'
     if (name.match(/Ovč/)) return 'Ovča'
+    if (name.match(/Rakov/)) return 'Rakovica'
+    if (name.match(/Knež/)) return 'Kneževac'
+    if (name.match(/Kij/)) return 'Kijevo'
+    if (name.match(/Resn/)) return 'Resnik'
+    if (name.match(/Bel/) && name.match(/rek/i)) return 'Bela reka'
+    if (name.match(/Baraj/) && name.match(/ukr/i)) return 'Barajevo ukr.'
+    if (name.match(/Baraj/) && name.match(/cent/i)) return 'Barajevo Centar'
+    if (name.match(/Velik/) && name.match(/Bor/)) return 'Veliki Borak'
+    if (name.match(/Leskov/) && name.match(/kolubar/i))
+      return 'Leskovac Kolubarski'
+    if (name.match(/Stepojevac/)) return 'Stepojevac'
+    if (name.match(/Vreo/)) return 'Vreoci'
+    if (name.match(/Lazarev/)) return 'Lazarevac'
     return name
   }
 
@@ -137,56 +150,48 @@ const useTrainServiceUpdates = () => {
     updateId: number,
     updateLink: string
   ) {
-    const excluded = /(Resnik|Mladenov|Lazarev)/i
     const tokenGroups = groupTokens(tokens)
     const serviceUpdateObjects: TrainServiceUpdateObject[] = []
     if (!tokenGroups.length) return serviceUpdateObjects
     for (let j = 0; j < tokenGroups.length; j++) {
       if (!tokenGroups[j].length) continue
       for (let i = 0; i < tokenGroups[j].length - 1; i++) {
+        let timeTokens = null
+        let missingRouteSegment = null
+        // Check if the token group contains missing route segment tokens:
         if (
-          tokenGroups[j][i].match(excluded) ||
-          tokenGroups[j][i + 1].match(excluded)
+          tokenGroups[j][tokenGroups[j].length - 1].match(
+            new RegExp(`\\b(${stationNamesCaseVariations.join('|')})\\b`)
+          ) &&
+          tokenGroups[j][tokenGroups[j].length - 2].match(
+            new RegExp(`\\b(${stationNamesCaseVariations.join('|')})\\b`)
+          )
         ) {
-          continue
+          timeTokens = tokenGroups[j].slice(i + 2, tokenGroups[j].length - 2)
+          missingRouteSegment = `${tokenGroups[j][tokenGroups[j].length - 2]} - ${tokenGroups[j][tokenGroups[j].length - 1]}`
         } else {
-          let timeTokens = null
-          let missingRouteSegment = null
-          // Check if the token group contains missing route segment tokens:
+          timeTokens = tokenGroups[j].slice(i + 2)
+        }
+        // Create a service update object for every time token in the group:
+        for (let y = 0; y < timeTokens.length; y++) {
+          // Prevent "to" from being something other than a station name
           if (
-            tokenGroups[j][tokenGroups[j].length - 1].match(
-              new RegExp(`\\b(${stationNamesCaseVariations.join('|')})\\b`)
-            ) &&
-            tokenGroups[j][tokenGroups[j].length - 2].match(
+            !tokenGroups[j][i + 1].match(
               new RegExp(`\\b(${stationNamesCaseVariations.join('|')})\\b`)
             )
-          ) {
-            timeTokens = tokenGroups[j].slice(i + 2, tokenGroups[j].length - 2)
-            missingRouteSegment = `${tokenGroups[j][tokenGroups[j].length - 2]} - ${tokenGroups[j][tokenGroups[j].length - 1]}`
-          } else {
-            timeTokens = tokenGroups[j].slice(i + 2)
+          )
+            break
+          const aServiceUpdateObject = {
+            id: String(updateId) + String(Math.random()),
+            tokens: {
+              from: tokenGroups[j][i],
+              to: tokenGroups[j][i + 1],
+              time: timeTokens[y] as TimeOutput,
+              omitsARouteSegment: missingRouteSegment,
+            },
+            link: updateLink,
           }
-          // Create a service update object for every time token in the group:
-          for (let y = 0; y < timeTokens.length; y++) {
-            // Prevent "to" from being something other than a station name
-            if (
-              !tokenGroups[j][i + 1].match(
-                new RegExp(`\\b(${stationNamesCaseVariations.join('|')})\\b`)
-              )
-            )
-              break
-            const aServiceUpdateObject = {
-              id: String(updateId) + String(Math.random()),
-              tokens: {
-                from: tokenGroups[j][i],
-                to: tokenGroups[j][i + 1],
-                time: timeTokens[y] as TimeOutput,
-                omitsARouteSegment: missingRouteSegment,
-              },
-              link: updateLink,
-            }
-            serviceUpdateObjects.push(aServiceUpdateObject)
-          }
+          serviceUpdateObjects.push(aServiceUpdateObject)
         }
       }
     }

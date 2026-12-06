@@ -2,7 +2,6 @@ import { createContext, useState, ReactNode, useEffect } from 'react'
 import { useParams } from 'react-router'
 import {
   DepartureOutput,
-  DepartureProps,
   StationName,
   TimeOutput,
   YyyyMmDd,
@@ -22,13 +21,14 @@ const DeparturesContextProvider: React.FC<{ children: ReactNode }> = ({
 }) => {
   const params = useParams()
   const { getDepartures } = useGetDepartures()
-  const [departures, setDepartures] = useState<DepartureProps[]>([])
+  const [departures, setDepartures] = useState<DepartureOutput[]>([])
   const [loading, setLoading] = useState<boolean>(true)
 
   useEffect(() => {
     async function handleGetDepartures() {
       setLoading(true)
-      let result
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      let result: any = null
       try {
         result = await getDepartures({
           from: params.from?.toLowerCase() as StationName,

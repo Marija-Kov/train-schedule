@@ -36,3 +36,12 @@ header {
   border: solid 0.1rem variables.$primary-2;
   border-radius: 0.2rem;
 }
+
+footer {
+  bottom: 0;
+  width: 100%;
+  height: fit-content;
+  padding: 0.6rem;
+  font-size: 0.9rem;
+  color: variables.$primary-2;
+}

@@ -1,41 +1,77 @@
 const useFetchData = () => {
-  const url = 'https://marija-kov.github.io/train-schedule-23-api/stations.json'
-
-  const version = 5
-  const cacheName = `/trainScheduleBgd-${version}`
+  const stationsUrl =
+    'https://raw.githubusercontent.com/marija-kov/train-schedule-23-api/main/stations.json'
+  const trainsUrl =
+    'https://raw.githubusercontent.com/marija-kov/train-schedule-23-api/main/trains.json'
+  const version = 7
+  const stationsCacheName = `/trainScheduleBgd/stations-${version}`
+  const trainsCacheName = `/trainScheduleBgd/trains-${version}`
 
   const fetchData = async () => {
+    let stationsJSON = null
+    let trainsJSON = null
+
     if (process.env.NODE_ENV === 'test') {
       try {
-        const response = await fetch(url)
-        if (!response.ok) {
-          console.error(`Could not fetch from url: ${url}`)
-          return
+        const responseStations = await fetch(stationsUrl)
+        if (!responseStations.ok) {
+          console.error(`Could not fetch from url: ${stationsUrl}`)
+        } else {
+          stationsJSON = await responseStations.json()
         }
-        return await response.json()
+        const responseTrains = await fetch(trainsUrl)
+        if (!responseTrains.ok) {
+          console.error(`Could not fetch from url: ${trainsUrl}`)
+        } else {
+          trainsJSON = await responseTrains.json()
+        }
+        return { stationsJSON, trainsJSON }
       } catch (error) {
         console.error(error)
-        return
+        return { stationsJSON: null, trainsJSON: null }
       }
     }
 
-    const cache = await caches.open(cacheName)
-    let data = await cache.match(cacheName)
-    if (data) {
-      return await data.json()
+    const stationsCache = await caches.open(stationsCacheName)
+    const stationsData = await stationsCache.match(stationsCacheName)
+
+    if (stationsData) {
+      stationsJSON = await stationsData.json()
     } else {
-      const response = await fetch(url)
-      if (!response.ok) {
-        console.error(`Could not fetch from url: ${url}`)
-        return 'Data not available'
+      const responseStations = await fetch(stationsUrl)
+      if (!responseStations.ok) {
+        console.error(`Could not fetch from url: ${stationsUrl}`)
+        return { stationsJSON, trainsJSON }
       }
       const oldVersions = await caches.keys()
-      oldVersions.forEach((v) => v !== cacheName && caches.delete(v))
-      cache.put(cacheName, response.clone())
-      data = await response.json()
-
-      return data
+      oldVersions.forEach(
+        (v) =>
+          v.match(/stations/i) && v !== stationsCacheName && caches.delete(v)
+      )
+      stationsCache.put(stationsCacheName, responseStations.clone())
+      stationsJSON = await responseStations.json()
     }
+
+    const trainsCache = await caches.open(trainsCacheName)
+    const trainsData = await trainsCache.match(trainsCacheName)
+
+    if (trainsData) {
+      trainsJSON = await trainsData.json()
+    } else {
+      const responseTrains = await fetch(trainsUrl)
+      if (!responseTrains.ok) {
+        console.error(`Could not fetch from url: ${stationsUrl}`)
+        return { stationsJSON, trainsJSON }
+      }
+      const oldVersions = await caches.keys()
+      oldVersions.forEach(
+        (v) => v.match(/trains/i) && v !== trainsCacheName && caches.delete(v)
+      )
+      trainsCache.put(trainsCacheName, responseTrains.clone())
+      trainsJSON = await responseTrains.json()
+    }
+
+    return { stationsJSON, trainsJSON }
   }
   return { fetchData }
 }

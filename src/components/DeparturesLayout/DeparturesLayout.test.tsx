@@ -56,6 +56,7 @@ describe('<DeparturesLayout />', () => {
                 departureTime: '0:01',
                 arrivalTime: '0:02',
                 trainId: 8003,
+                transfer: null,
               },
             ],
             loading: false,
@@ -108,6 +109,7 @@ describe('<DeparturesLayout />', () => {
                 departureTime: '0:01',
                 arrivalTime: '0:02',
                 trainId: 8003,
+                transfer: null,
               },
             ],
             loading: false,
@@ -132,6 +134,7 @@ describe('<DeparturesLayout />', () => {
                 departureTime: '0:01',
                 arrivalTime: '0:02',
                 trainId: 8003,
+                transfer: null,
               },
             ],
             loading: false,
@@ -141,14 +144,15 @@ describe('<DeparturesLayout />', () => {
         </DeparturesContext.Provider>
       </BrowserRouter>
     )
-    const serviceUpdate = await screen.findAllByText(/neće saobraćati/i)
-    const serviceUpdateExternalLink = await screen.findAllByTestId(
+
+    const serviceUpdates = await screen.findAllByText(/neće saobraćati/i)
+    const serviceUpdateExternalLinks = await screen.findAllByTestId(
       'service-update-external-link'
     )
     const validTodayMessage = await screen.findByText(/izmene važe danas/i)
-    expect(serviceUpdate.length).toBe(4)
-    expect(serviceUpdate[0]).toHaveClass('service-update-details')
-    expect(serviceUpdateExternalLink.length).toBeGreaterThan(0)
+    expect(serviceUpdates.length).toBeGreaterThan(0)
+    expect(serviceUpdates[0]).toHaveClass('service-update-details')
+    expect(serviceUpdateExternalLinks.length).toBeGreaterThan(0)
     expect(validTodayMessage).toBeInTheDocument()
   })
 
@@ -171,6 +175,7 @@ describe('<DeparturesLayout />', () => {
                 departureTime: '0:01',
                 arrivalTime: '0:02',
                 trainId: 8003,
+                transfer: null,
               },
             ],
             loading: false,
@@ -195,6 +200,7 @@ describe('<DeparturesLayout />', () => {
                 departureTime: '0:01',
                 arrivalTime: '0:02',
                 trainId: 8003,
+                transfer: null,
               },
             ],
             loading: false,

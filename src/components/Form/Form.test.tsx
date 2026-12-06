@@ -22,6 +22,18 @@ describe('<Form />', () => {
       'krnjaca ukr',
       'sebes',
       'ovca',
+      'rakovica',
+      'knezevac',
+      'kijevo',
+      'resnik',
+      'bela reka',
+      'barajevo ukr',
+      'barajevo centar',
+      'veliki borak',
+      'leskovac kolubarski',
+      'stepojevac',
+      'vreoci',
+      'lazarevac',
     ]
     render(
       <BrowserRouter>

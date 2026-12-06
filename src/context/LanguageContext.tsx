@@ -27,8 +27,7 @@ const translation = JSON.stringify({
       intro:
         'Cilj ove aplikacije je da omogući jednostavniji i brži pristup podacima iz',
       schedule_link: 'reda vožnje za BG voz',
-      valid_until:
-        'na potezu Batajnica-Ovča (u oba smera) koji važi do 12. decembra 2026.',
+      valid_until: 'koji važi do 12. decembra 2026.',
       personal_use:
         'Aplikacija je izrađena i održava se za lične potrebe fizičkog lica. Autor aplikacije nema veze sa SrbijaVozom niti je SrbijaVoz naručilac usluge izrade aplikacije. Podaci o redu vožnje prikazani u aplikaciji mogu sadržati greške i ne postoji garancija za njihovu tačnost.',
       note_title: 'NAPOMENA:',
@@ -40,8 +39,7 @@ const translation = JSON.stringify({
     en: {
       intro: 'This app aims to enable a simple and efficient access to',
       schedule_link: 'Belgrade train schedule',
-      valid_until:
-        'for relation Batajnica-Ovča (in both directions) valid until December 12th 2026.',
+      valid_until: 'valid until December 12th 2026.',
       personal_use:
         'The app is built and maintained for personal use. The developer is not affiliated with SrbijaVoz. Schedule-related data shown in the app may contain errors and there is no guarantee for its correctness.',
       note_title: 'NOTE:',
@@ -80,6 +78,9 @@ const translation = JSON.stringify({
       departure_from: 'Polazak sa stanice',
       to: 'do stanice',
       at_time: 'u',
+      transfer: 'presedanje',
+      transfer_arrival: 'dolazak na stanicu presedanja',
+      transfer_departure: 'polazak sa stanice presedanja',
       has_been_cancelled: 'nece saobracati iz tehnickih razloga',
       info_source: 'izvor',
       back_btn_text: 'nazad',
@@ -102,6 +103,9 @@ const translation = JSON.stringify({
       departure_from: 'Departure from',
       to: 'to',
       at_time: 'at',
+      transfer: 'transfer',
+      transfer_arrival: 'arrival to the station of transfer',
+      transfer_departure: 'departure from the station of transfer',
       has_been_cancelled: 'has been cancelled for technical reasons',
       info_source: 'source',
       back_btn_text: 'back',
@@ -197,6 +201,9 @@ type DeparturesLayoutContent = {
   departure_from: string
   to: string
   at_time: string
+  transfer: string
+  transfer_arrival: string
+  transfer_departure: string
   has_been_cancelled: string
   info_source: string
   back_btn_text: string

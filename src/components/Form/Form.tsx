@@ -97,7 +97,9 @@ const Form = () => {
           <option value="altina">Altina</option>
           <option value="zemun">Zemun</option>
           <option value="tosin bunar">Tošin bunar</option>
-          <option value="novi beograd">Novi Beograd</option>
+          <option value="novi beograd" disabled>
+            🚧Novi Beograd🚧
+          </option>
           <option value="beograd centar">Beograd centar</option>
           <option value="karadjordjev park">Karađorđev park</option>
           <option value="vukov spomenik">Vukov spomenik</option>
@@ -106,6 +108,18 @@ const Form = () => {
           <option value="krnjaca ukr">Krnjača ukr.</option>
           <option value="sebes">Sebeš</option>
           <option value="ovca">Ovča</option>
+          <option value="rakovica">Rakovica</option>
+          <option value="knezevac">Kneževac</option>
+          <option value="kijevo">Kijevo</option>
+          <option value="resnik">Resnik</option>
+          <option value="bela reka">Bela reka</option>
+          <option value="barajevo ukr">Barajevo ukr.</option>
+          <option value="barajevo centar">Barajevo Centar</option>
+          <option value="veliki borak">Veliki Borak</option>
+          <option value="leskovac kolubarski">Leskovac Kolubarski</option>
+          <option value="stepojevac">Stepojevac</option>
+          <option value="vreoci">Vreoci</option>
+          <option value="lazarevac">Lazarevac</option>
         </select>
       </span>
       <label htmlFor="to">{formLanguage.to}:</label>
@@ -125,7 +139,9 @@ const Form = () => {
           <option value="altina">Altina</option>
           <option value="zemun">Zemun</option>
           <option value="tosin bunar">Tošin bunar</option>
-          <option value="novi beograd">Novi Beograd</option>
+          <option value="novi beograd" disabled>
+            🚧Novi Beograd🚧
+          </option>
           <option value="beograd centar">Beograd centar</option>
           <option value="karadjordjev park">Karađorđev park</option>
           <option value="vukov spomenik">Vukov spomenik</option>
@@ -134,6 +150,18 @@ const Form = () => {
           <option value="krnjaca ukr">Krnjača ukr.</option>
           <option value="sebes">Sebeš</option>
           <option value="ovca">Ovča</option>
+          <option value="rakovica">Rakovica</option>
+          <option value="knezevac">Kneževac</option>
+          <option value="kijevo">Kijevo</option>
+          <option value="resnik">Resnik</option>
+          <option value="bela reka">Bela reka</option>
+          <option value="barajevo ukr">Barajevo ukr.</option>
+          <option value="barajevo centar">Barajevo Centar</option>
+          <option value="veliki borak">Veliki Borak</option>
+          <option value="leskovac kolubarski">Leskovac Kolubarski</option>
+          <option value="stepojevac">Stepojevac</option>
+          <option value="vreoci">Vreoci</option>
+          <option value="lazarevac">Lazarevac</option>
         </select>
       </span>
       <label htmlFor="date">{formLanguage.date}:</label>
