@@ -10,7 +10,8 @@
 2. [App Features](#features)
 3. [Tools and Dependencies](#tools)
 4. [Local Usage](#localUsage)
-5. [Author](#author)
+5. [Schedule Update Checklist](#updateChecklist)
+6. [Author](#author)
 
 ---
 
@@ -71,6 +72,15 @@ In the root folder of the cloned repo, run:
 1. `npm install` to install the dependencies;
 2. `npm run dev` to run the app in development mode;
 3. `npm run test` to test;
+
+<br>
+
+## Schedule Update Checklist <a name = "updateChecklist"></a>
+
+- update cache version (useFetchData.tsx)
+- update link to source link (Info.tsx)
+- update selectable date range (Form.tsx)
+- update tests
 
 <br>
 

@@ -174,8 +174,8 @@ const Form = () => {
           name="date"
           type="date"
           value={input.date}
-          min="2022-12-14"
-          max="2026-12-12"
+          min="2026-12-13"
+          max="2027-12-11"
           className={emptyFields.includes('date') ? 'error' : ''}
         />
       </span>
