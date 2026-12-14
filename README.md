@@ -78,7 +78,7 @@ In the root folder of the cloned repo, run:
 ## Schedule Update Checklist <a name = "updateChecklist"></a>
 
 - update cache version (useFetchData.tsx)
-- update link to source link (Info.tsx)
+- update link to source and validity date (Info.tsx)
 - update selectable date range (Form.tsx)
 - update tests
 
