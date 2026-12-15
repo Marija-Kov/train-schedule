@@ -43,7 +43,7 @@ const useTrainServiceUpdates = () => {
           }) => {
             return {
               id: update.id,
-              content: update.content.rendered.split('\n')[1].slice(3, -4),
+              content: update.content.rendered.replaceAll(/<[^>]+>/g, ''),
               link: update.link,
             }
           }
