@@ -102,7 +102,9 @@ const Form = () => {
           </option>
           <option value="beograd centar">Beograd centar</option>
           <option value="karadjordjev park">Karađorđev park</option>
-          <option value="vukov spomenik">Vukov spomenik</option>
+          <option value="vukov spomenik" disabled>
+            🚧Vukov spomenik🚧
+          </option>
           <option value="pancevacki most">Pančevački most</option>
           <option value="krnjaca most">Krnjača most</option>
           <option value="krnjaca ukr">Krnjača ukr.</option>
@@ -144,7 +146,9 @@ const Form = () => {
           </option>
           <option value="beograd centar">Beograd centar</option>
           <option value="karadjordjev park">Karađorđev park</option>
-          <option value="vukov spomenik">Vukov spomenik</option>
+          <option value="vukov spomenik" disabled>
+            🚧Vukov spomenik🚧
+          </option>
           <option value="pancevacki most">Pančevački most</option>
           <option value="krnjaca most">Krnjača most</option>
           <option value="krnjaca ukr">Krnjača ukr.</option>
